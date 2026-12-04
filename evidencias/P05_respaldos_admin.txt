@@ -1,0 +1,14 @@
+href="citas_export_2026-08.csv"
+href="portal_2025-09-30.sql.gz"
+href="portal_2026-03-31.sql.gz"
+href="wp-config.php.bak"
+Respaldos y copias inventariados: 5
+En la raíz web del portal: 4
+Sin cifrar: 5
+Respaldos nunca restaurados: 3
+/admin/ desde fuera: HTTP 200
+Cuenta wsr_dev03 cesada el 2026-05-31 con último acceso el 2026-08-14
+Cuentas del panel: 6
+Sin doble factor: 6
+Genéricas: 3
+De personas cesadas con acceso posterior al cese: 1

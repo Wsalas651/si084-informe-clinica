@@ -1,0 +1,8 @@
+php 7.4.3 sin soporte desde 2022-11-28
+nginx 1.20.2 sin soporte desde 2022-05-24
+wordpress 5.8.1 vulnerable, corregido en 5.8.3 CVE-2022-21661 CVSS 7.5 inyeccion SQL
+wp-file-manager 6.8 vulnerable, corregido en 6.9 CVE-2020-25213 CVSS 9.8 ejecucion remota de codigo sin autenticacion
+contact-form-7 5.3.1 vulnerable, corregido en 5.3.2 CVE-2020-35489 CVSS 10.0 carga de archivos sin restriccion
+jquery 3.4.1 vulnerable, corregido en 3.5.0 CVE-2020-11022 CVSS 6.1 secuencias de comandos en sitios cruzados (XSS)
+Componentes sin soporte: 2
+Componentes con vulnerabilidad conocida: 4

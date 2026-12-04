@@ -1,0 +1,6 @@
+Cuentas de pacientes: 12400
+Con la contraseña inicial sin cambiar: 9796 (79.0 %)
+Con 10 o más intentos fallidos seguidos: 57
+Máximo de intentos fallidos seguidos: 412
+Cuentas bloqueadas: 0
+<p>Su contraseña inicial es su fecha de nacimiento (ddmmaaaa). ¿La olvidó? Escríbanos al WhatsApp de la clínica.</p>

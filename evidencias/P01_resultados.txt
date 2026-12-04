@@ -1,0 +1,18 @@
+Sin sesi�n, orden 20412: HTTP 401
+<p>Orden: 20412</p>
+<p>Titular: Paciente de prueba A</p>
+<p>Orden: 20413</p>
+<p>Titular: Paciente de prueba B</p>
+Accesos del periodo: 21427
+Accesos a una orden ajena: 47
+Órdenes ajenas consultadas: 42
+Pacientes titulares afectados: 42
+Sesiones que accedieron a órdenes ajenas: 6
+      5 2026-05-14
+      4 2026-05-15
+      5 2026-06-02
+      1 2026-06-03
+     24 2026-07-19
+      4 2026-08-21
+      1 2026-09-08
+      3 2026-09-25

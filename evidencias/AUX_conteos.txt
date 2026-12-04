@@ -1,0 +1,9 @@
+P02 cuentas con contraseña inicial 9796
+P02 cuentas con 10 o más fallos sin bloqueo 57
+P02 intersección 46
+P02 cuentas distintas con excepción 9807
+P05 copias inventariadas 5
+P05 copias distintas con excepción 5
+P05 cuentas revisadas 6
+P05 cuentas distintas con excepción 6
+P06 componentes inventariados 7

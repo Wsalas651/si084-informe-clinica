@@ -1,0 +1,10 @@
+{
+  "entorno": "pruebas",
+  "origen_datos": "restauracion completa de la base de produccion del 12/09/2026",
+  "pacientes": 12400,
+  "resultados_de_laboratorio": 58230,
+  "datos_enmascarados": "no",
+  "autenticacion": "ninguna",
+  "publicado_desde": "12/09/2026"
+}
+Pruebas, orden 20413 sin sesión: HTTP 200
