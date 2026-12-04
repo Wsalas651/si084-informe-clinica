@@ -14,11 +14,11 @@ La consulta sin sesión recibió HTTP 401. La cuenta A consultó su propia orden
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se contaron 47 excepciones, una por cada acceso cuya sesión no perteneció al titular de la orden. Las 42 órdenes, los 42 pacientes y las seis sesiones describieron esos mismos accesos y no se sumaron como excepciones adicionales.
+La comisión contó 47 excepciones, una por cada acceso en el que la sesión no correspondió al titular de la orden. Esos accesos involucraron 42 órdenes, 42 pacientes y seis sesiones; estas cantidades describieron el alcance de las excepciones y no se sumaron al total.
 
 **¿El control es efectivo? ¿Por qué?**
 
-El control de autorización no fue efectivo. Exigir una sesión no impidió consultar resultados de otro paciente. La repetición de accesos ajenos en ocho fechas no respaldó la explicación de un incidente puntual de caché. Los registros no permitieron determinar la intención de quienes realizaron los accesos.
+La comisión concluyó que el control de autorización no fue efectivo, porque una sesión válida permitió consultar la orden de otro titular. Los 47 accesos ajenos, distribuidos en ocho fechas, no sustentaron la explicación de un incidente aislado de caché. Los registros no permitieron establecer la intención de quienes utilizaron las sesiones.
 
 **¿Qué hallazgo origina?**
 
@@ -36,11 +36,11 @@ Se encontraron 9 796 cuentas con contraseña inicial sin cambiar, equivalentes a
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se identificaron 9 796 excepciones por contraseña inicial y 57 por fallos sin bloqueo. Como 46 cuentas cumplieron ambas condiciones, la población distinta con excepción fue de 9 807 cuentas. Se evitó contar dos veces esas coincidencias.
+La comisión identificó 9 796 cuentas con contraseña inicial y 57 con diez o más fallos seguidos sin bloqueo. Las 46 cuentas que cumplieron ambas condiciones se descontaron al consolidar la población, por lo que se obtuvieron 9 807 cuentas distintas con excepción.
 
 **¿El control es efectivo? ¿Por qué?**
 
-Los controles no fueron efectivos. La contraseña inicial basada en un dato personal permaneció vigente para el 79,0 % de las cuentas y el registro mostró secuencias de hasta 412 fallos sin bloqueo. No se ejecutaron intentos de contraseña ni se probó la toma de una cuenta.
+La comisión concluyó que los controles no fueron efectivos. El 79,0 % de las cuentas conservó una contraseña inicial basada en la fecha de nacimiento y 57 cuentas acumularon diez o más fallos sin bloqueo, con un máximo de 412. La evaluación se sustentó en los registros y no incluyó pruebas de acceso con contraseñas.
 
 **¿Qué hallazgo origina?**
 
@@ -54,15 +54,15 @@ La comisión revisó las respuestas HTTP y HTTPS previstas en P-03, el método d
 
 **¿Qué obtuviste? Escribe las cifras**
 
-El portal respondió HTTP 200 sin redirección a HTTPS y no devolvió la cabecera HSTS en la respuesta inspeccionada. La conexión HTTPS al puerto 8443 terminó con código 000, sin respuesta HTTP. El formulario empleó GET y una dirección HTTP. Las 3 850 solicitudes incluyeron DNI y motivo de consulta en la URL; 334 indicaron Psiquiatría.
+La comisión obtuvo HTTP 200 sin redirección a HTTPS. La conexión al puerto 8443 terminó con código de curl 000, sin respuesta HTTP. El formulario utilizó GET y un destino HTTP. Las 3 850 solicitudes incluyeron los parámetros dni y motivo_consulta; el DNI estuvo parcialmente oculto en el archivo entregado. De esas solicitudes, 334 indicaron Psiquiatría.
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se contaron 3 850 solicitudes con excepción. Cada solicitud se contó una sola vez aunque incluyera distintos datos sensibles o presentara simultáneamente transmisión sin cifrar. Las 334 solicitudes de Psiquiatría fueron un subconjunto y no se añadieron al total.
+La comisión contó 3 850 solicitudes con excepción por incluir datos personales o de salud en la dirección web. Las 334 solicitudes de Psiquiatría formaron parte de ese total. La unidad de conteo fue la solicitud, sin sumar por separado sus parámetros ni las debilidades del canal.
 
 **¿El control es efectivo? ¿Por qué?**
 
-El control de transmisión y protección de datos en la URL no fue efectivo. El formulario expuso datos personales y de salud en direcciones HTTP y el registro conservó esos parámetros. No se acreditó una interceptación ni se calculó una cantidad de pacientes únicos a partir del número de solicitudes.
+La comisión concluyó que el control no fue efectivo. El formulario utilizó una dirección HTTP y el método GET, mientras el registro conservó el motivo de consulta en la URL. El ocultamiento parcial del DNI en el archivo entregado no eliminó la exposición del dato de salud. Las pruebas no determinaron si hubo interceptación.
 
 **¿Qué hallazgo origina?**
 
@@ -80,11 +80,11 @@ El entorno declaró una restauración completa de producción del 12/09/2026, co
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se identificó un entorno con excepción por dos condiciones concurrentes, uso de datos reales fuera de producción y acceso sin autenticación. No se sumaron pacientes y resultados como si fueran entornos adicionales ni se afirmó que todos los registros fueron descargados.
+La comisión identificó un entorno con excepción por el uso declarado de datos reales fuera de producción y la ausencia de autenticación. Los 12 400 pacientes y 58 230 resultados correspondieron a la población declarada por el entorno; la prueba de acceso se limitó a la orden autorizada 20413.
 
 **¿El control es efectivo? ¿Por qué?**
 
-El control no fue efectivo en el estado examinado. La copia de producción quedó disponible en pruebas sin enmascaramiento ni autenticación. La corrección posterior documentada debía comunicarse por separado, sin borrar el hallazgo histórico ni atribuirle vigencia después del cierre verificado.
+La comisión concluyó que el control no fue efectivo en el estado reproducido al 10/11/2026. El entorno declaró datos de producción sin enmascaramiento y atendió la consulta autorizada sin sesión. El acta de validación sustentó el apagado y la eliminación de la copia el 21/11/2026, por lo que la condición se informó como corregida después del trabajo de campo.
 
 **¿Qué hallazgo origina?**
 
@@ -102,11 +102,11 @@ El listado mostró cuatro archivos en la raíz web. Las cinco copias inventariad
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se contaron cinco copias distintas con excepción por ubicación o falta de cifrado, y seis cuentas distintas con excepción por doble factor, carácter genérico o cese. Los cuatro archivos web ya estuvieron incluidos entre las cinco copias y las cuentas genéricas y cesada entre las seis cuentas. La falta de restauración se informó aparte, pues no integró la definición de excepción de P-05.
+La comisión contó cinco copias distintas con excepción por ubicación o falta de cifrado y seis cuentas distintas con excepción por ausencia de doble factor, uso genérico o cese. Las condiciones concurrentes de una misma copia o cuenta se contaron una sola vez. La falta de pruebas de restauración en tres respaldos se informó por separado, al no integrar la definición de excepción de P-05.
 
 **¿El control es efectivo? ¿Por qué?**
 
-Los controles no fueron efectivos. La ubicación web y la falta de cifrado expusieron las copias, mientras la ausencia de doble factor y el acceso posterior al cese debilitaron la administración. HTTP 200 acreditó que el panel respondió, no un ingreso administrativo sin contraseña. La recuperación quedó sin validación para tres respaldos, sin que ello demostrara que fueran irrecuperables.
+La comisión concluyó que los controles no fueron efectivos. Cuatro copias estuvieron listadas en la raíz web y las cinco carecieron de cifrado. Las seis cuentas administrativas no tuvieron doble factor y una registró un acceso posterior al cese. La respuesta HTTP 200 solo confirmó la disponibilidad del panel. La capacidad de recuperación de tres respaldos no quedó validada mediante pruebas registradas.
 
 **¿Qué hallazgo origina?**
 
@@ -120,15 +120,15 @@ La comisión contrastó los siete componentes de datos/componentes_instalados.cs
 
 **¿Qué obtuviste? Escribe las cifras**
 
-PHP 7.4.3 y nginx 1.20.2 figuraron sin soporte. La referencia identificó vulnerabilidades corregidas en versiones posteriores de WordPress, WP File Manager, Contact Form 7 y jQuery, con CVSS de 7,5, 9,8, 10,0 y 6,1, respectivamente. MedicalPro no tuvo una referencia comparativa en el archivo, por lo que no se acreditó que fuera seguro.
+PHP 7.4.3 y nginx 1.20.2 figuraron sin soporte. La referencia identificó vulnerabilidades corregidas en versiones posteriores de WordPress, WP File Manager, Contact Form 7 y jQuery, con puntuaciones CVSS de 7,5, 9,8, 10,0 y 6,1, respectivamente. MedicalPro no contó con una referencia comparativa en el archivo entregado y su situación quedó sin determinar.
 
 **¿Cuántas excepciones hay según la definición del plan?**
 
-Se identificaron seis componentes distintos con excepción, dos sin soporte y cuatro con vulnerabilidades conocidas según la referencia. No hubo coincidencia entre ambos grupos en los archivos entregados. La falta de referencia para MedicalPro no se contó como vulnerabilidad demostrada.
+La comisión identificó seis componentes distintos con excepción, dos sin soporte y cuatro con vulnerabilidades conocidas según la referencia entregada. Ambos grupos correspondieron a componentes diferentes. MedicalPro quedó sin evaluación comparativa y no se contó como una vulnerabilidad confirmada.
 
 **¿El control es efectivo? ¿Por qué?**
 
-El control de actualización no fue efectivo. Se mantuvieron seis componentes con condiciones de excepción, incluidos dos complementos con puntuaciones críticas en la referencia. No se probó su explotación ni se concluyó que los restantes componentes estuvieran libres de vulnerabilidades. La inspección no bastó para acreditar que el inventario de activos fuera completo.
+La comisión concluyó que el control de actualización no fue efectivo, porque seis de los siete componentes inventariados presentaron condiciones de excepción. La comparación documental no incluyó pruebas de explotación ni permitió determinar la situación de MedicalPro. Tampoco permitió confirmar que el inventario comprendiera todos los activos expuestos del alcance.
 
 **¿Qué hallazgo origina?**
 
@@ -146,7 +146,7 @@ PT-01 y evidencias/P01_resultados.txt.
 
 **Severidad y su justificación**
 
-Crítica. La consulta cruzada y los 47 accesos ajenos acreditaron una pérdida de confidencialidad de datos de salud. La condición fue incompatible con el deber de seguridad del artículo 16 de la Ley 29733 y expuso a la clínica a una posible actuación sancionadora. No se afirmó que existiera una sanción impuesta.
+Crítica. La comisión acreditó una falla de autorización y 47 accesos a resultados de otros titulares. La afectación de la confidencialidad de datos de salud incumplió el deber de seguridad del artículo 16 de la Ley 29733, establecido como criterio en el plan, y generó una posible consecuencia sancionadora.
 
 **Condición**
 
@@ -154,15 +154,15 @@ La comisión comprobó que la cuenta A accedió a la orden de B pese a no ser su
 
 **Criterio**
 
-OWASP ASVS 4.0.3, V4.2.1, exigió impedir el acceso indebido a objetos mediante referencias manipulables. El plan también estableció OWASP WSTG 4.2, WSTG-ATHZ-04; NTP-ISO/IEC 27001, edición 2022, A.8.3; y Ley 29733, artículo 16.
+La comisión aplicó los criterios del plan aprobado, OWASP ASVS 4.0.3, V4.2.1; OWASP WSTG 4.2, WSTG-ATHZ-04; NTP-ISO/IEC 27001:2022, A.8.3; y Ley 29733, artículo 16. El requisito evaluado fue restringir la consulta de cada resultado al titular autorizado y proteger la confidencialidad de sus datos.
 
 **Causa**
 
-La causa técnica identificada fue que el servicio aceptó una sesión válida sin comprobar que su titular correspondiera a la orden solicitada. El rechazo sin sesión no compensó esa omisión. No se acreditó una causa organizativa adicional; la explicación de caché del proveedor careció de respaldo documental.
+La falla de control identificada fue la ausencia de una validación efectiva de titularidad entre la sesión y la orden solicitada. La prueba con la cuenta A demostró que exigir una sesión no impidió acceder a la orden de B. La comisión no revisó el código fuente ni obtuvo respaldo para la explicación de caché presentada por el proveedor.
 
 **Efecto**
 
-Se comprometió la confidencialidad de resultados correspondientes a 42 pacientes mediante 47 accesos no autorizados por titularidad. La clínica afrontó la necesidad de gestionar el incidente y comunicarlo a los afectados según el encargo del acta. No se cuantificaron daños económicos ni se atribuyó intención maliciosa a las seis sesiones.
+Los registros mostraron 47 accesos a resultados correspondientes a 42 pacientes desde sesiones de otros titulares. Esta afectación de la confidencialidad requirió gestionar el incidente y notificar a los afectados, conforme al encargo registrado en el acta. La documentación disponible no permitió cuantificar un daño económico.
 
 **Recomendación**
 
@@ -170,11 +170,11 @@ La comisión recomendó implantar una comprobación de titularidad en el servido
 
 **Responsable y plazo**
 
-La Gerencia General asumió el compromiso de corrección en 30 días desde el acta del 25/11/2026. Se propuso que la jefatura de Sistemas coordinara su ejecución con WebSur S.A.C. y verificara la entrega. La asignación operativa fue propuesta de auditoría; el plazo provino del acta.
+La Gerencia General comprometió la corrección en 30 días, según el acta del 25/11/2026. La comisión propuso que la jefatura de Sistemas coordinara la implementación con WebSur S.A.C. y verificara su cumplimiento. El acta asignó a la jefatura de Sistemas la notificación a los pacientes afectados.
 
 **Verificación de cierre**
 
-La comisión propuso repetir las consultas autorizadas y comprobar que cada cuenta accediera solo a su orden, que la consulta cruzada fuera rechazada y que el servidor registrara la denegación. El cierre requería evidencia del cambio y de las pruebas, no únicamente una declaración del proveedor.
+La comisión propuso repetir las consultas con las dos cuentas autorizadas y conservar sus respuestas y los registros del servidor. El criterio de cierre fue que cada cuenta consultara su propia orden y que toda consulta cruzada fuera rechazada. La corrección quedó pendiente de verificación con esas pruebas.
 
 **Respuesta de la administración**
 
@@ -192,23 +192,23 @@ PT-03 y evidencias/P03_canal.txt.
 
 **Severidad y su justificación**
 
-Crítica. Las 3 850 solicitudes incluyeron datos personales y de salud en la URL y el formulario utilizó HTTP. La exposición comprometió el deber de seguridad del artículo 16 de la Ley 29733 y generó una posible consecuencia sancionadora, sin que se hubiera acreditado una multa o interceptación.
+Crítica. La comisión identificó motivos de consulta en las URL de 3 850 solicitudes y un formulario con destino HTTP. La falta de protección de esos datos de salud incumplió el deber de seguridad del artículo 16 de la Ley 29733, establecido como criterio en el plan, y generó una posible consecuencia sancionadora.
 
 **Condición**
 
-La comisión obtuvo HTTP 200 sin redirección a HTTPS en la ruta examinada y no obtuvo respuesta HTTP del puerto HTTPS previsto. El formulario envió datos mediante GET a una dirección HTTP. Las 3 850 solicitudes de agosto incluyeron DNI y motivo de consulta en la URL, y 334 indicaron Psiquiatría.
+La comisión obtuvo HTTP 200 sin redirección a HTTPS y no recibió respuesta HTTP del puerto 8443. El formulario utilizó GET y un destino HTTP. Las 3 850 solicitudes de agosto incluyeron los parámetros dni y motivo_consulta; el DNI estuvo parcialmente oculto en el archivo entregado. De esas solicitudes, 334 correspondieron a Psiquiatría.
 
 **Criterio**
 
-OWASP ASVS 4.0.3, V8.3.1 y V9.1.1, estableció protección de datos sensibles frente a su inclusión en parámetros de URL y uso de TLS en las comunicaciones. El plan incorporó OWASP WSTG 4.2, WSTG-CRYP-01 y WSTG-CRYP-03; NTP-ISO/IEC 27001, edición 2022, A.8.24; y Ley 29733, artículo 16.
+La comisión aplicó los criterios del plan aprobado, OWASP ASVS 4.0.3, V8.3.1 y V9.1.1; OWASP WSTG 4.2, WSTG-CRYP-01 y WSTG-CRYP-03; NTP-ISO/IEC 27001:2022, A.8.24; y Ley 29733, artículo 16. Los requisitos evaluados fueron evitar datos sensibles en las URL y proteger las comunicaciones mediante TLS.
 
 **Causa**
 
-La causa técnica fue el diseño del formulario con método GET y destino HTTP, junto con la ausencia de redirección al canal cifrado en la ruta probada. Esa combinación trasladó los datos a la URL y permitió su conservación en el registro del servidor. No se acreditó por qué esa configuración fue aceptada organizativamente.
+La configuración del flujo de citas incorporó los datos del formulario a la dirección web mediante GET y los dirigió a un destino HTTP. El registro del servidor conservó esos parámetros. Esta configuración explicó la exposición observada; la documentación no permitió determinar quién aprobó el diseño ni los controles de revisión que se aplicaron.
 
 **Efecto**
 
-Se expusieron datos de salud en 3 850 solicitudes y se conservaron sus parámetros en el registro de agosto, incluidas 334 relacionadas con Psiquiatría. Esto incrementó el riesgo de divulgación por acceso a registros o interceptación. Las solicitudes no equivalieron necesariamente a pacientes distintos y no se acreditó una interceptación efectiva.
+El registro conservó motivos de consulta en 3 850 solicitudes, incluidas 334 de Psiquiatría, lo que dejó información de salud accesible a quienes pudieran consultar esos registros. El uso de HTTP añadió riesgo de interceptación. El número de solicitudes no permitió determinar pacientes únicos y no se obtuvo evidencia de una interceptación efectiva.
 
 **Recomendación**
 
@@ -216,11 +216,11 @@ La comisión recomendó rediseñar y validar el flujo de citas para que los dato
 
 **Responsable y plazo**
 
-WebSur S.A.C. comprometió instalar TLS y cambiar el formulario a POST en 30 días desde el acta del 25/11/2026. Se propuso que la jefatura de Sistemas verificara la aceptación del flujo corregido.
+WebSur S.A.C. comprometió la instalación de TLS y el cambio del formulario a POST en 30 días, según el acta del 25/11/2026. La comisión propuso que la jefatura de Sistemas verificara el funcionamiento y la protección de los datos antes de aceptar la corrección.
 
 **Verificación de cierre**
 
-La comisión propuso comprobar la redirección a HTTPS, la validación del certificado y la ausencia de datos sensibles en URL y registros mediante una prueba separada con datos ficticios y autorización ampliada para enviar el formulario. La autorización actual no permitió envíos de formularios, por lo que esa validación no se ejecutó.
+La comisión propuso validar el flujo con datos ficticios, previa autorización para enviar formularios. El criterio de cierre incluyó redirección a HTTPS, certificado válido y ausencia de datos sensibles en URL y registros. Esta comprobación quedó pendiente, porque la autorización del examen solo permitió solicitudes GET y HEAD y prohibió enviar formularios.
 
 **Respuesta de la administración**
 
@@ -234,11 +234,11 @@ Copia de producción publicada en pruebas sin enmascaramiento ni autenticación
 
 **Papel de trabajo**
 
-PT-04 y evidencias/P04_pruebas.txt, complementados con ACTA-DE-VALIDACION.md.
+PT-04, evidencias/P04_pruebas.txt y documentos/ACTA-DE-VALIDACION.md.
 
 **Severidad y su justificación**
 
-Crítica en el estado examinado. El entorno declaró datos de 12 400 pacientes y 58 230 resultados sin enmascaramiento ni autenticación, y la consulta autorizada sin sesión fue atendida. La exposición de datos reales de salud comprometió el deber legal de seguridad y generó posibilidad de sanción. El acta acreditó su corrección posterior.
+Crítica para el estado examinado. El entorno declaró una copia de producción con 12 400 pacientes y 58 230 resultados sin enmascaramiento y atendió la consulta autorizada sin sesión. Esta exposición incumplió el deber de seguridad de los datos de salud recogido en el criterio del plan, con posible consecuencia sancionadora. La corrección posterior quedó documentada.
 
 **Condición**
 
@@ -246,15 +246,15 @@ La comisión encontró un entorno de pruebas que declaró una restauración comp
 
 **Criterio**
 
-El plan estableció OWASP WSTG 4.2, WSTG-CONF-02; OWASP ASVS 4.0.3, V14.1; y NTP-ISO/IEC 27001, edición 2022, A.8.31 y A.8.33, para la separación y protección de entornos y datos de prueba. La protección de datos reales de salud también estuvo sujeta al artículo 16 de la Ley 29733.
+La comisión aplicó los criterios del plan aprobado, OWASP WSTG 4.2, WSTG-CONF-02; OWASP ASVS 4.0.3, V14.1; y NTP-ISO/IEC 27001:2022, A.8.31 y A.8.33. El requisito evaluado fue separar y proteger los entornos y sus datos de prueba. Para la información de salud, consideró además el deber de seguridad del artículo 16 de la Ley 29733.
 
 **Causa**
 
-La causa técnica fue restaurar íntegramente la base de producción en un entorno de pruebas publicado sin enmascarar los datos y sin exigir autenticación. La combinación trasladó la información clínica a un entorno con menor protección. Los documentos no acreditaron una causa organizativa adicional.
+La falla de control identificada fue habilitar el entorno con una copia declarada de producción sin enmascaramiento ni autenticación. Esa configuración permitió consultar la orden autorizada sin sesión. La comisión no contó con documentación sobre el proceso de aprobación del despliegue que permitiera atribuir una causa organizativa.
 
 **Efecto**
 
-El entorno expuso una población declarada de 12 400 pacientes y 58 230 resultados a consultas sin sesión. No se acreditó cuántos registros fueron consultados por terceros ni que toda la base fuera descargada. La magnitud describió la información expuesta, no una cantidad demostrada de filtraciones.
+La población declarada expuesta comprendió 12 400 pacientes y 58 230 resultados. La consulta autorizada confirmó el acceso sin sesión a una orden de prueba; los totales provinieron de la descripción del entorno. La comisión no contó con registros que permitieran cuantificar consultas de terceros ni descargas de la base.
 
 **Recomendación**
 
@@ -262,72 +262,76 @@ La comisión recomendó establecer como condición de publicación de pruebas el
 
 **Responsable y plazo**
 
-WebSur S.A.C. apagó el entorno y eliminó la copia el 21/11/2026. Su Jefatura de Proyectos y la jefatura de Sistemas suscribieron el acta de borrado que la comisión verificó. Se propuso que ambas jefaturas aplicaran el control preventivo antes de una nueva publicación; no se inventó un plazo adicional acordado.
+WebSur S.A.C. informó que apagó el entorno y eliminó la copia el 21/11/2026. El Jefe de Proyectos y la jefatura de Sistemas suscribieron el acta de borrado verificada por la comisión. Para prevenir la recurrencia, la comisión propuso que ambos cargos validaran los controles antes de una nueva habilitación; el acta no fijó un plazo para esa medida.
 
 **Verificación de cierre**
 
-El cierre de la condición puntual quedó sustentado por el acta de borrado verificada y el apagado informados en la validación. La comisión propuso conservar esa documentación y exigir evidencia de datos sintéticos o anonimizados y de restricción de acceso antes de reabrir pruebas. La réplica histórica no acreditó una reapertura real.
+La comisión reconoció el cierre de la condición puntual con base en el acta de borrado verificada y el apagado consignados en la validación. Propuso conservar ese sustento y comprobar el uso de datos sintéticos o anonimizados y la restricción de accesos antes de una nueva habilitación del entorno.
 
 **Respuesta de la administración**
 
-WebSur S.A.C. informó que apagó el entorno el 21/11/2026 y eliminó la copia de producción. Entregó un acta de borrado firmada por su Jefatura de Proyectos y la jefatura de Sistemas, verificada por la comisión. El informe debía reconocer la corrección y mantener la condición histórica documentada.
+WebSur S.A.C. informó que apagó el entorno el 21/11/2026 y eliminó la copia de producción. Entregó un acta de borrado firmada por el Jefe de Proyectos y la jefatura de Sistemas, que la comisión verificó. La corrección se registró como una actuación posterior a la condición examinada.
 
 ## Resumen de hallazgos
 
-H-01 - Se registraron 47 accesos a resultados ajenos de 42 pacientes. - PT-01 - Crítica. Se acreditó acceso ajeno a datos de salud y exposición legal.
+H-01 - Se registraron 47 accesos a resultados ajenos de 42 pacientes. - PT-01 - Crítica. Accesos a datos de salud de otros titulares e incumplimiento del deber de seguridad, con posible consecuencia sancionadora.
 
-H-02 - Se transmitieron datos en 3 850 URL de citas mediante un flujo HTTP. - PT-03 - Crítica. Se acreditó transmisión y registro de datos sensibles en URL HTTP.
+H-02 - El formulario utilizó HTTP y el registro conservó motivos de consulta en las URL de 3 850 solicitudes. - PT-03 - Crítica. Datos de salud en URL y flujo HTTP, en incumplimiento del deber de seguridad, con posible consecuencia sancionadora.
 
-H-03 - Pruebas expuso datos de 12 400 pacientes sin enmascaramiento ni autenticación; corrección posterior verificada. - PT-04 - Crítica. Condición histórica de datos reales sin autenticación; corrección posterior verificada.
+H-03 - El entorno declaró 12 400 pacientes y 58 230 resultados sin enmascaramiento ni autenticación; la corrección posterior quedó documentada. - PT-04 - Crítica en el estado examinado. Datos de producción declarados sin protección de acceso; condición corregida según el acta.
 
-H-04 - Las cinco copias carecieron de cifrado y cuatro estuvieron en la raíz web; no se descargaron. - PT-05 - Alta. Copias sin cifrar y listado web accesible; no se probó su descarga.
+H-04 - Las cinco copias inventariadas carecieron de cifrado y cuatro figuraron en la raíz web. - PT-05 - Alta. La ubicación web y la falta de cifrado generaron un riesgo significativo de acceso a las copias.
 
-H-05 - Las seis cuentas administrativas carecieron de doble factor, tres fueron genéricas y una registró acceso posterior al cese. - PT-05 - Alta. Acceso posterior al cese y falta de doble factor; no se probó compromiso del panel.
+H-05 - Las seis cuentas administrativas carecieron de doble factor, tres fueron genéricas y una registró acceso posterior al cese. - PT-05 - Alta. La ausencia de doble factor y el acceso posterior al cese elevaron el riesgo de uso indebido del panel.
 
-H-06 - Se conservaron contraseñas iniciales basadas en fecha de nacimiento en 9 796 cuentas. - PT-02 - Alta. Contraseña predecible vigente en el 79,0 % de cuentas; no se probó suplantación.
+H-06 - Se conservaron contraseñas iniciales basadas en fecha de nacimiento en 9 796 cuentas. - PT-02 - Alta. La contraseña predecible se conservó en el 79,0 % de las cuentas y facilitó intentos de suplantación.
 
-H-07 - Se detectaron 57 cuentas con diez o más fallos seguidos sin bloqueo, con máximo de 412. - PT-02 - Alta. Fallos reiterados sin bloqueo facilitaron intentos de acceso; no se probó toma de cuentas.
+H-07 - Se detectaron 57 cuentas con diez o más fallos seguidos sin bloqueo, con máximo de 412. - PT-02 - Alta. Los fallos reiterados sin bloqueo facilitaron la repetición de intentos contra las cuentas.
 
-H-08 - Dos componentes carecieron de soporte y cuatro tuvieron vulnerabilidades conocidas según la referencia. - PT-06 - Alta. Referencia con vulnerabilidades críticas; no se acreditó explotación ni pérdida inminente.
+H-08 - Dos componentes carecieron de soporte y cuatro tuvieron vulnerabilidades conocidas según la referencia. - PT-06 - Alta. Las versiones sin soporte y las vulnerabilidades de la referencia elevaron el riesgo de compromiso.
 
-H-09 - Tres respaldos no tuvieron pruebas de restauración registradas; no se acreditó que fueran irrecuperables. - PT-05 - Alta. Recuperación no validada en tres respaldos; riesgo razonable ante una caída.
+H-09 - Tres respaldos carecieron de pruebas de restauración registradas. - PT-05 - Alta. La falta de pruebas en tres respaldos dejó sin validar la recuperación necesaria ante una interrupción.
 
 ## Asuntos que debía declarar el informe
 
 **Ausencia de registros de enero a marzo**
 Acta de validación, limitación 1; PT-01.
-El informe debía declarar que solo se examinaron los accesos de abril a septiembre. La falta de registros impidió concluir sobre el primer trimestre y los 47 accesos ajenos no representaron necesariamente el total anual.
+La comisión examinó únicamente los accesos de abril a septiembre. El acta indicó que los registros de enero a marzo no existieron por la retención de 180 días. El informe debía declarar esta limitación, porque impidió evaluar el primer trimestre y determinar el total de accesos ajenos del periodo auditado.
 
 **API de citas sin evaluar**
 Acta de validación, limitación 2; P-07 del plan.
-El informe debía identificar P-07 como no ejecutado, porque la API fue apagada el 05/11/2026 sin conservar configuración ni registros. No correspondió inferir seguridad ni ausencia de excepciones, y la conclusión sobre OE2 debía quedar limitada en ese componente.
+La comisión no ejecutó P-07 porque la API fue apagada el 05/11/2026 sin conservar configuración ni registros. El informe debía declarar esa limitación y excluir una conclusión sobre su autorización de acceso, pues la falta de evidencia no permitió calificar el control como efectivo.
 
 **Desacuerdo del proveedor sobre el incidente**
 Acta de validación, P-01; PT-01.
-El informe debía recoger la explicación de caché y señalar que no fue respaldada. La consulta cruzada reproducida y las excepciones en ocho fechas sostuvieron el hallazgo, aunque no demostraron la causa de cada acceso histórico.
+El proveedor atribuyó el incidente a la caché sin aportar registros ni configuración. El informe debía recoger ese desacuerdo y explicar que la consulta cruzada y las excepciones en ocho fechas sustentaron H-01. Esos resultados no determinaron la causa técnica de cada acceso histórico.
 
 **Corrección posterior del entorno de pruebas**
 Acta de validación, P-04; PT-04.
-El informe debía mantener la condición histórica y declarar su corrección el 21/11/2026, respaldada por el acta de borrado verificada. La respuesta de la réplica histórica no debía presentarse como prueba de que el entorno real continuó activo después de esa fecha.
+El acta sustentó el apagado del entorno y la eliminación de la copia el 21/11/2026, mediante el acta de borrado verificada. El informe debía mantener el hallazgo histórico y reconocer esa corrección. La réplica del estado al 10/11/2026 no permitió establecer que la exposición hubiera continuado después del cierre.
 
 **Aceptación del riesgo por falta de doble factor**
 Acta de validación, P-05; PT-05.
-El informe debía registrar que la Gerencia General asumió el riesgo hasta implementar el doble factor en el primer trimestre de 2027. Esa decisión no volvió efectivo el control ni cerró el hallazgo; el retiro de respaldos en siete días y la baja inmediata de la cuenta cesada fueron compromisos, sin evidencia de ejecución aportada.
+La Gerencia General asumió el riesgo de operar sin doble factor hasta su implementación en el primer trimestre de 2027. El informe debía registrar esa aceptación sin considerarla una corrección del control. El retiro de copias de la raíz web en siete días y la baja inmediata de la cuenta cesada quedaron como compromisos pendientes de verificación.
 
 **Observación sobre el laboratorio fuera del alcance**
 Nota de campo del 12/11/2026; exclusiones del plan.
-La nota describió un servidor sin soporte, una cuenta compartida y su contraseña visible en el monitor. El informe debía comunicar esa observación por separado y proponer una revisión autorizada específica. Al estar el sistema excluido y no haberse probado, no correspondió presentarlo como hallazgo demostrado ni concluir sobre toda la red clínica.
+La nota registró un servidor sin soporte, una cuenta compartida y una contraseña visible en el monitor del laboratorio. El informe debía comunicar la observación por separado y proponer una revisión específica autorizada. El sistema quedó fuera del alcance y no fue probado, por lo que esa observación no sustentó una conclusión sobre toda la red clínica.
 
 **Estado histórico de la réplica y fecha real de ejecución**
 Examen, descripción de la réplica; evidencias/SELLADO.txt.
-El informe debía distinguir el estado reproducido al 10/11/2026 de la ejecución técnica y sellado realizados el 04/12/2026. Los resultados de la réplica sustentaron el ejercicio sobre ese estado histórico y no acreditaron por sí solos la situación actual de producción.
+La réplica representó el estado al 10/11/2026, mientras la ejecución técnica y el sellado del ejercicio se realizaron el 04/12/2026. El informe debía distinguir ambas fechas para evitar que los resultados se interpretaran como una evaluación actual de producción.
+
+**Seguimiento de contraseñas y actualizaciones**
+Acta de validación, P-02 y P-06; PT-02 y PT-06.
+La jefatura de Sistemas propuso el cambio inicial de contraseña y el bloqueo tras cinco fallos en 60 días; WebSur S.A.C. comprometió las actualizaciones en 15 días. El informe debía diferenciar la propuesta del compromiso y prever su seguimiento. El acta no incluyó evidencia de su ejecución.
 
 ## Conclusiones
 
-La comisión concluyó que el canal digital no protegió adecuadamente la confidencialidad de los datos de salud en el estado examinado. Se acreditaron 47 accesos a resultados ajenos de 42 pacientes, datos sensibles en 3 850 solicitudes de citas y un entorno de pruebas sin autenticación que declaró 12 400 pacientes. También se identificaron debilidades en cuentas, respaldos y componentes. La corrección posterior del entorno de pruebas fue reconocida sin eliminar la condición histórica. La conclusión quedó limitada por la ausencia de registros de enero a marzo y por la imposibilidad de evaluar la API de citas; no se extendió al sistema interno de laboratorio ni a la red clínica.
+La comisión concluyó que el canal digital no protegió adecuadamente la confidencialidad de los datos de salud en el estado examinado. Los registros mostraron 47 accesos a resultados ajenos de 42 pacientes y motivos de consulta en 3 850 solicitudes. El entorno de pruebas declaró datos de 12 400 pacientes sin enmascaramiento y atendió una consulta autorizada sin sesión. También se identificaron deficiencias en cuentas, respaldos y componentes. La corrección posterior del entorno quedó documentada. La conclusión se limitó por la falta de registros de enero a marzo y la imposibilidad de evaluar la API de citas. El sistema interno de laboratorio y la red clínica quedaron fuera del alcance.
 
-La comisión identificó seis componentes con excepción entre siete inventariados, dos sin soporte y cuatro con vulnerabilidades conocidas según la referencia entregada. También encontró un entorno de pruebas con datos de 12 400 pacientes sin enmascaramiento, cuya corrección posterior fue documentada. No acreditó la integridad del inventario de activos ni la seguridad de MedicalPro, al no contar con una referencia comparativa para este componente.
+La comisión concluyó que el control de actualización no fue efectivo. Identificó seis componentes con excepción entre siete inventariados, dos sin soporte y cuatro con vulnerabilidades conocidas según la referencia. El entorno de pruebas declaró 12 400 pacientes sin enmascaramiento; su corrección posterior quedó documentada. La revisión no permitió confirmar que el inventario comprendiera todos los activos expuestos ni determinar la situación de MedicalPro, por falta de referencia comparativa.
 
-La comisión concluyó que la autenticación y autorización evaluadas no impidieron accesos indebidos. Identificó 47 accesos ajenos de 42 pacientes, 9 796 cuentas con contraseña inicial y 57 con diez o más fallos sin bloqueo. Las seis cuentas administrativas carecieron de doble factor y una registró acceso posterior al cese. La conclusión no comprendió la API de citas, cuyo procedimiento no pudo ejecutarse.
+La comisión concluyó que los controles evaluados de autenticación y autorización no fueron efectivos. Identificó 47 accesos ajenos de 42 pacientes, 9 796 cuentas con contraseña inicial y 57 con diez o más fallos sin bloqueo. Las seis cuentas administrativas carecieron de doble factor y una registró acceso posterior al cese. La conclusión no comprendió la API de citas, cuyo procedimiento no pudo ejecutarse.
 
-La comisión concluyó que las medidas de transmisión y almacenamiento no fueron proporcionales al carácter sensible de la información. Las 3 850 solicitudes de citas incluyeron datos en la URL dentro de un flujo HTTP; 334 correspondieron a Psiquiatría. Las cinco copias inventariadas carecieron de cifrado, cuatro estuvieron en la raíz web y tres respaldos no tuvieron pruebas de restauración. No se acreditó una interceptación ni se descargaron las copias.
+La comisión concluyó que las medidas de transmisión y almacenamiento fueron insuficientes para proteger la información de salud. El formulario utilizó HTTP y las URL conservaron motivos de consulta en 3 850 solicitudes, incluidas 334 de Psiquiatría. Las cinco copias inventariadas carecieron de cifrado, cuatro estuvieron en la raíz web y tres respaldos no tuvieron pruebas de restauración registradas. La evaluación no incluyó descargas de copias ni acreditó una interceptación.
